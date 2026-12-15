@@ -131,6 +131,7 @@ function ProjectCard({ project, context }: { project: Project; context: PageCont
           <h4>{project.profile === 'chemistry' ? 'Trabajo realizado' : 'Funcionalidades y método'}</h4>
           <ul>{project.features.map(feature => <li key={feature}>{feature}</li>)}</ul>
           <h4>Resultado</h4><p>{project.result}</p>
+          {project.screenshot && <figure className="project-screenshot"><img src={href(context, project.screenshot.path)} alt={project.screenshot.alt} width={project.screenshot.width} height={project.screenshot.height} loading="lazy" decoding="async" /><figcaption>Captura del sitio publicado</figcaption></figure>}
         </div>
       </details>
       {(repository || project.demo) && <div className="project-links">

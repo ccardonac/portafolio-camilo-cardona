@@ -172,6 +172,9 @@ h1, h2, h3 { font-weight: 820; line-height: 1.11; letter-spacing: -.055em; }
 .details-copy { color: var(--muted); font-size: .94rem; padding-block-end: .6rem; }
 .details-copy h4 { margin-top: .65rem; color: var(--ink); font-size: .95rem; font-weight: 800; }
 .details-copy p { margin-top: .15rem; }
+.project-screenshot { margin-top: .8rem; }
+.project-screenshot img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: .5rem; }
+.project-screenshot figcaption { margin-top: .3rem; font-size: .82rem; }
 .details-copy ul, .detail-list, .legal-section ul { list-style: disc; padding-inline-start: 1.2rem; }
 .project-links { display: flex; flex-wrap: wrap; gap: .5rem 1rem; border-top: 1px solid var(--line); padding-top: .65rem; }
 .empty-state { border: 1px dashed var(--line); padding: 1rem; border-radius: .65rem; color: var(--muted); }
@@ -263,7 +266,7 @@ h1, h2, h3 { font-weight: 820; line-height: 1.11; letter-spacing: -.055em; }
 @media (min-width: 48rem) {
   .shell { width: min(100% - 4.5rem, 76rem); }
   .hero { grid-template-columns: 1fr 1.05fr; gap: clamp(1.5rem, 4vw, 4rem); }
-.hero h1 { font-size: clamp(2.95rem, 5.75vw, 5.15rem); }
+  .hero h1 { font-size: clamp(2.95rem, 5.75vw, 5.15rem); }
   .hero-art img { aspect-ratio: 1.07; }
   .profile-grid, .about-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .about-layout { gap: 3rem; }

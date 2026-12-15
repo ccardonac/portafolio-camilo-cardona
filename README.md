@@ -21,13 +21,13 @@ Abre la dirección local que indica `pnpm preview`. `Ctrl+Shift+B` ejecuta la ta
 | `src/content.ts` | Perfil, experiencia, formación, habilidades, proyectos y enlaces profesionales. |
 | `src/legal.ts` | Aviso, políticas, autorización y fecha de revisión. Actualiza la información si cambian las finalidades, los proveedores o el tratamiento. |
 | `public/cv/` | Sustituye las dos hojas de vida públicas. Conserva los nombres de archivo o actualiza sus rutas en `src/content.ts`. |
-| `public/media/` | Versiones optimizadas de la imagen principal. Actualiza tamaños, rutas y descripción alternativa en `src/entry-server.tsx` si cambias la imagen. |
+| `public/media/` | Imagen principal optimizada y capturas de proyectos. Actualiza sus rutas, dimensiones y descripciones alternativas en `src/entry-server.tsx` o en `src/content.ts`, según corresponda. |
 
 Compila de nuevo tras editar el contenido. Los archivos de `public/` se incluyen tal como están en la publicación. Conserva los documentos originales y los adjuntos privados fuera del repositorio. Antes de sustituir un PDF, comprueba el texto, las propiedades del archivo y los enlaces incrustados. Usa únicamente material visual y datos de proyectos autorizados para divulgación.
 
 ## Publicación con GitHub Pages
 
-El destino previsto es [`ccardonac/portafolio-camilo-cardona`](https://github.com/ccardonac/portafolio-camilo-cardona). En el repositorio, selecciona **Settings → Pages → Build and deployment → Source → GitHub Actions**. El flujo de publicación instala el lockfile, compila y publica `dist/`. Consulta el estado del flujo y la URL pública en **Actions** o **Settings → Pages**. [Configuración de la fuente de publicación](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
+El [portafolio público](https://ccardonac.github.io/portafolio-camilo-cardona/) se publica desde el [repositorio de GitHub](https://github.com/ccardonac/portafolio-camilo-cardona). La fuente configurada en **Settings → Pages → Build and deployment → Source** es **GitHub Actions**. El flujo instala las versiones del lockfile, compila y publica `dist/`. Consulta el estado del despliegue en **Actions** o en **Settings → Pages**. [Configuración de la fuente de publicación](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
 
 Si compilas para el alojamiento de producción, usa estos valores de entorno. `SITE_URL` alimenta las URLs canónicas, los metadatos para compartir y el sitemap. `SITE_HOST` identifica el proveedor en las páginas legales. `PORTFOLIO_REPOSITORY` añade el enlace al código del portafolio.
 

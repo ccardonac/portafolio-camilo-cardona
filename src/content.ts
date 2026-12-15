@@ -38,6 +38,7 @@ export interface Project {
   profile: ProfileId
   features: string[]
   result: string
+  screenshot?: { path: string; alt: string; width: number; height: number }
   architecture?: string
   repository?: string
   demo?: string
@@ -174,6 +175,7 @@ export const projects: Project[] = [
     features: ['Perfiles independientes', 'Galería con filtros', 'Tema claro y oscuro', 'Visualización y descarga de hojas de vida'],
     architecture: 'Componentes React, contenido estructurado en TypeScript y páginas estáticas.',
     result: 'Un sitio adaptable que reúne el perfil profesional, proyectos y canales de contacto.',
+    screenshot: { path: 'media/captura-portafolio.webp', alt: 'Inicio del portafolio con el nombre de Camilo Cardona Calvo y la ilustración molecular.', width: 960, height: 667 },
     demo: '/',
   },
   {
