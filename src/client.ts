@@ -49,6 +49,16 @@ document.querySelectorAll<HTMLElement>('[data-gallery]').forEach(gallery => {
   if (!filters || !empty || !results) return;
   filters.hidden = false;
 
+  // Si otro filtro ocultó el proyecto destacado, el enlace del perfil debe volver a mostrarlo.
+  for (const { element } of cards) {
+    if (!element.id) continue;
+    document.querySelectorAll(`a[href="#${CSS.escape(element.id)}"]`).forEach(link => {
+      link.addEventListener('click', () => {
+        if (element.hidden) filters.querySelector<HTMLButtonElement>('[data-filter=""]')?.click();
+      });
+    });
+  }
+
   for (const button of buttons) {
     button.addEventListener('click', () => {
       for (const filter of buttons) filter.setAttribute('aria-pressed', String(filter === button));

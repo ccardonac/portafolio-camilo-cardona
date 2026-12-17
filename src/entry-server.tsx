@@ -2,7 +2,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Atom, Binary, BookOpen, Braces, ChevronDown, CircuitBoard, Code2, Database, Download, FlaskConical, Github, GraduationCap, Linkedin, Mail, MapPin, Menu, Moon, Network, Sun } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { categories, person, profiles, projects } from './content';
-import type { Profile, ProfileId, Project } from './content';
+import type { FeaturedProject, Profile, ProfileId, Project } from './content';
 import { contactAuthorization, createLegalDocuments, legalUpdatedAt, legalUpdatedLabel } from './legal';
 import type { LegalDocument } from './legal';
 
@@ -111,7 +111,69 @@ const projectIcons = {
   'protocolos-control-calidad': FlaskConical,
 };
 
+function CaseImage({ context, image, children }: { context: PageContext; image: FeaturedProject['screenshot']; children: ReactNode }) {
+  const src = href(context, image.path);
+  return <figure className="case-image">
+    <a href={src} title="Ampliar captura">
+      <span className="sr-only">Ampliar captura. </span>
+      <img src={src} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" />
+    </a>
+    <figcaption>{children}</figcaption>
+  </figure>;
+}
+
+function FeaturedCard({ project, context }: { project: FeaturedProject; context: PageContext }) {
+  return <article id={project.id} className="project-card featured-card" data-project data-categories={JSON.stringify(project.categories)} aria-labelledby={`${project.id}-titulo`}>
+    <div className="featured-main">
+      <div className="featured-intro">
+        <div className="featured-heading">
+          <img src={href(context, project.logo)} alt="" width={56} height={56} loading="lazy" />
+          <div>
+            <div className="section-kicker">Proyecto destacado</div>
+            <h3 id={`${project.id}-titulo`}>{project.title}</h3>
+          </div>
+        </div>
+        <p>{project.description}</p>
+        <ul className="tags" aria-label="Tecnologías utilizadas">{project.technologies.map(item => <li key={item}>{item}</li>)}</ul>
+        <div className="featured-actions">
+          <a className="button button-primary" href={project.demo}>Probar aplicación <ArrowUpRight size={17} aria-hidden="true" /></a>
+          <a className="button button-secondary" href={project.repository}><Github size={17} aria-hidden="true" />Ver código en GitHub</a>
+        </div>
+        <div className="featured-reading">
+          <a className="text-link" href={project.documentation}><BookOpen size={16} aria-hidden="true" />Consultar documentación</a>
+          <a className="text-link" href={project.architectureUrl}><Network size={16} aria-hidden="true" />Ver arquitectura</a>
+        </div>
+      </div>
+      <div className="featured-cover">
+        <CaseImage context={context} image={project.screenshot}>
+          <span>Versión {project.version}</span>
+          <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a>
+        </CaseImage>
+      </div>
+    </div>
+    <details className="project-details featured-details">
+      <summary>Ver proyecto <ChevronDown size={18} aria-hidden="true" /></summary>
+      <div className="details-copy">
+        <div>
+          <h4>Problema</h4><p>{project.problem}</p>
+          <h4>Solución</h4><p>{project.solution}</p>
+          <h4>¿Qué puedes probar?</h4>
+          <ul>{project.features.map(item => <li key={item}>{item}</li>)}</ul>
+          <CaseImage context={context} image={project.secondaryScreenshot}>Análisis de viajes con datos sintéticos</CaseImage>
+        </div>
+        <div>
+          <h4>Arquitectura</h4><p>{project.architecture}</p>
+          <h4>Competencias técnicas</h4>
+          <ul>{project.competencies.map(item => <li key={item}>{item}</li>)}</ul>
+          <h4>Estado del proyecto</h4><p>{project.result}</p>
+        </div>
+      </div>
+    </details>
+  </article>;
+}
+
 function ProjectCard({ project, context }: { project: Project; context: PageContext }) {
+  if ('logo' in project) return <FeaturedCard project={project} context={context} />;
   const Icon = projectIcons[project.id as keyof typeof projectIcons] ?? Braces;
   const repository = project.repository ?? (project.demo === '/' ? context.hosting.portfolioRepository : undefined);
   return <article className="project-card" data-project data-categories={JSON.stringify(project.categories)}>
@@ -147,7 +209,7 @@ function ProjectGallery({ context, profileId }: { context: PageContext; profileI
   const filters = categories.filter(category => profileId !== 'chemistry' || selection.some(project => project.categories.includes(category)));
   return <section id="proyectos" className="section section-projects" aria-labelledby="proyectos-titulo">
     <div className="shell" data-gallery>
-      <SectionTitle id="proyectos-titulo" title={profileId === 'chemistry' ? 'Casos de estudio' : 'Proyectos'} detail={profileId === 'chemistry' ? 'Aplicaciones del control de calidad y la documentación técnica en laboratorio.' : 'Desarrollo web, análisis de datos y control de calidad.'} />
+      <SectionTitle id="proyectos-titulo" title={profileId === 'chemistry' ? 'Casos de estudio' : 'Proyectos'} detail={profileId === 'chemistry' ? 'Aplicaciones del control de calidad y la documentación técnica en laboratorio.' : profileId === 'software' ? 'Desarrollo web, análisis de datos y aprendizaje automático.' : 'Desarrollo web, análisis de datos y control de calidad.'} />
       {filters.length > 1 && <div className="filters" data-filters hidden role="group" aria-label="Filtrar proyectos">
         <button className="filter" type="button" data-filter="" aria-pressed="true">Todos</button>
         {filters.filter(item => profileId !== 'software' || item !== 'Control de calidad').map(category => <button key={category} type="button" className="filter" data-filter={category} aria-pressed="false">{category}</button>)}
@@ -264,6 +326,7 @@ function ProfilePage({ context, profileId }: { context: PageContext; profileId: 
           <div className="profile-hero-art" aria-hidden="true"><Artwork size={195} strokeWidth={0.8} /></div>
         </div>
         <nav className="profile-nav" aria-label="Secciones del perfil">
+          {profileId === 'software' && <a href="#movicaldas">MOVICALDAS <ArrowDown size={15} aria-hidden="true" /></a>}
           {profile.experience.length > 0 && <a href="#experiencia">Experiencia</a>}<a href="#habilidades">Habilidades</a><a href="#formacion">Formación</a><a href="#proyectos">Proyectos</a>
         </nav>
       </section>

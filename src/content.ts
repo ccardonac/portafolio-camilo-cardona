@@ -28,7 +28,14 @@ export interface Profile {
   experience: Experience[]
 }
 
-export interface Project {
+interface Screenshot {
+  path: string
+  alt: string
+  width: number
+  height: number
+}
+
+interface ProjectCase {
   id: string
   title: string
   description: string
@@ -38,11 +45,27 @@ export interface Project {
   profile: ProfileId
   features: string[]
   result: string
-  screenshot?: { path: string; alt: string; width: number; height: number }
+  screenshot?: Screenshot
   architecture?: string
   repository?: string
   demo?: string
 }
+
+export interface FeaturedProject extends ProjectCase {
+  logo: string
+  version: string
+  screenshot: Screenshot
+  secondaryScreenshot: Screenshot
+  solution: string
+  competencies: string[]
+  architecture: string
+  architectureUrl: string
+  documentation: string
+  repository: string
+  demo: string
+}
+
+export type Project = ProjectCase | FeaturedProject
 
 export const person = {
   name: 'Camilo Cardona Calvo',
@@ -138,13 +161,13 @@ export const profiles: Record<ProfileId, Profile> = {
     slug: 'ingenieria-software',
     title: 'Ingeniería de Software',
     headline: 'Software, datos y automatización',
-    summary: 'Programación, análisis de datos y redes neuronales aplicados a proyectos académicos y de práctica.',
+    summary: 'Desarrollo web, análisis de datos y aprendizaje automático aplicados a proyectos como MOVICALDAS.',
     description: 'Estudio Ingeniería de Software en el Politécnico Grancolombiano y finalicé un diplomado en Redes Neuronales en la Universidad de Antioquia. Trabajo con Python y Java en proyectos de formación, desde la generación de datos sintéticos hasta la evaluación de modelos de regresión. La experiencia en control de calidad guía mi forma de documentar y comprobar resultados.',
     cv: 'cv/ingenieria-software.pdf',
     skills: [
-      { title: 'Programación y datos', items: ['Python', 'Java', 'SQL', 'Manejo de archivos CSV'] },
+      { title: 'Programación y datos', items: ['Python', 'FastAPI', 'Java', 'SQL', 'PostgreSQL', 'PostGIS', 'WebSockets'] },
       { title: 'Análisis e inteligencia artificial', items: ['Pandas', 'NumPy', 'Matplotlib', 'Seaborn', 'scikit-learn', 'Redes neuronales', 'Validación cruzada'] },
-      { title: 'Herramientas y automatización', items: ['GitHub', 'n8n', 'Automatización de flujos'] },
+      { title: 'Herramientas y automatización', items: ['Git', 'GitHub Actions', 'Docker', 'Pytest', 'Playwright', 'n8n'] },
     ],
     education: [education.software, education.neuralNetworks, education.chemistry],
     experience: [],
@@ -164,6 +187,38 @@ export const categories = [
 ]
 
 export const projects: Project[] = [
+  {
+    id: 'movicaldas',
+    title: 'MOVICALDAS',
+    profile: 'software',
+    version: '0.3.0-beta.1',
+    description: '¿Cuánto falta para que pase el bus? Elige un paradero en Caldas, Antioquia, sigue el recorrido en el mapa y consulta la llegada estimada. La demostración usa datos simulados y se puede probar sin registro.',
+    categories: ['Desarrollo web', 'Backend', 'Inteligencia artificial', 'Machine Learning', 'Análisis de datos', 'Arquitectura de software', 'Proyectos académicos'],
+    technologies: ['Python', 'FastAPI', 'PostGIS', 'WebSockets', 'Leaflet', 'scikit-learn'],
+    problem: 'Conocer el horario de salida de un bus no basta para saber cuándo pasará por un paradero intermedio. El tráfico y la vigencia de la última posición cambian la respuesta.',
+    solution: 'Diseñé un simulador en Python para estudiar esos cambios sin depender del GPS de una empresa. La interfaz muestra cuánto falta para la llegada y retira los vehículos que dejan de reportar su posición.',
+    architecture: 'Un monolito modular con arquitectura hexagonal separa los cálculos de transporte de la API REST, los WebSockets y la persistencia. El mismo cliente web reproduce datos precalculados en GitHub Pages y se conecta a FastAPI en la instalación local.',
+    features: [
+      'Buscar una ruta por origen y destino, cambiar de sentido y guardar favoritas.',
+      'Localizar paraderos cercanos con permiso del visitante.',
+      'Simular la pérdida de señal desde la vista de conductor y revisar su efecto en el panel de empresa.',
+      'Comparar demanda, frecuencia y retrasos por ruta y hora.',
+    ],
+    competencies: [
+      'Desarrollo full stack con un mapa de OpenStreetMap y un backend en Python que transmite posiciones en tiempo real.',
+      'Modelado relacional y geoespacial con PostgreSQL y PostGIS. Control de acceso por roles y protección de contraseñas con Argon2id.',
+      'Análisis de datos y aprendizaje automático. Comparé un modelo de bosque aleatorio con la duración media por ruta y sentido, reservando los últimos cuatro días simulados para evaluar las predicciones.',
+      'DevOps con Docker, Git y GitHub Actions. Pruebas automatizadas de la API y de la navegación con Pytest y Playwright.',
+    ],
+    result: 'Prototipo académico en fase beta. Las rutas y los tiempos son ilustrativos. Las cuentas, los permisos y la administración de datos requieren el servidor local.',
+    logo: 'media/movicaldas.svg',
+    screenshot: { path: 'media/movicaldas-mapa.webp', alt: 'Mapa de MOVICALDAS con los paraderos de la ruta seleccionada y la posición de los buses simulados.', width: 1440, height: 1050 },
+    secondaryScreenshot: { path: 'media/movicaldas-analisis.webp', alt: 'Panel de análisis de MOVICALDAS con indicadores y gráfica de los viajes simulados.', width: 1440, height: 1050 },
+    repository: 'https://github.com/ccardonac/MOVICALDAS',
+    demo: 'https://ccardonac.github.io/MOVICALDAS/',
+    documentation: 'https://ccardonac.github.io/MOVICALDAS/docs/',
+    architectureUrl: 'https://ccardonac.github.io/MOVICALDAS/docs/architecture/',
+  },
   {
     id: 'portafolio-profesional',
     title: 'Portafolio profesional',
